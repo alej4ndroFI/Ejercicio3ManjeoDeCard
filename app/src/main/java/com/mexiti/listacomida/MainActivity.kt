@@ -41,134 +41,114 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             ListaComidaTheme {
-                // A surface container using the 'background' color from the theme
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
                     MenuApp()
-
                 }
             }
         }
     }
 }
+
 @Composable
-fun MenuApp(){
+fun MenuApp() {
     MenuCardList(
         platilloList = DataSource().LoadPlatillos(),
     )
 }
 
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MenuTopAppBar(modifier: Modifier = Modifier){
+fun MenuTopAppBar(modifier: Modifier = Modifier) {
     CenterAlignedTopAppBar(
         title = {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Image(
-
-                        painter = painterResource(id = R.drawable.logo_commudel),
-                        contentDescription = null,
-                        modifier = modifier
-                            .padding(8.dp)
-                            .size(dimensionResource(id = R.dimen.image_size))
-
-                    )
-                    Text(
-                        text = stringResource(id = R.string.app_name),
-                        style = MaterialTheme.typography.displayLarge
-                    )
-
-                }
-        }
-        ,
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.logo_commudel),
+                    contentDescription = null,
+                    modifier = modifier
+                        .padding(8.dp)
+                        .size(dimensionResource(id = R.dimen.image_size))
+                )
+                Text(
+                    text = stringResource(id = R.string.app_name),
+                    style = MaterialTheme.typography.displayLarge
+                )
+            }
+        },
         modifier = modifier
     )
-
 }
 
 @Composable
-fun MenuCardList( platilloList:List<Platillo>, modifier: Modifier = Modifier ){
+fun MenuCardList(platilloList: List<Platillo>, modifier: Modifier = Modifier) {
     Scaffold(
         topBar = {
             MenuTopAppBar()
-
         }
-    ) {
-            it ->
-
-    LazyColumn( contentPadding = it ){
-        items(platilloList){
-            platillo -> MenuCard(
-            platillo = platillo,
-                modifier= Modifier.padding(10.dp)
-            )
+    ) { it ->
+        LazyColumn(contentPadding = it) {
+            items(platilloList) { platillo ->
+                MenuCard(
+                    platillo = platillo,
+                    modifier = Modifier.padding(10.dp)
+                )
             }
-
         }
     }
 }
 
-
-
 @Composable
-fun MenuCard(platillo: Platillo, modifier: Modifier = Modifier){
-    Card(modifier = modifier
-        .padding(10.dp)) {
-        Row (
+fun MenuCard(platillo: Platillo, modifier: Modifier = Modifier) {
+    Card(
+        modifier = modifier.padding(10.dp)
+    ) {
+        Row(
             modifier = Modifier
-                .fillMaxWidth(),
+                .fillMaxWidth()
+                .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
-        )  {
+        ) {
             Image(
                 painter = painterResource(id = platillo.drawableResourceId),
-                contentDescription = stringResource(id = platillo.stringResourceId),
+                contentDescription = stringResource(id = platillo.nameResourceId),
                 modifier = Modifier
-                    .size(180.dp)
-                    .padding(start = 10.dp)
-                    .clip(CircleShape)
-                ,
+                    .size(140.dp)
+                    .clip(CircleShape),
                 contentScale = ContentScale.Crop
             )
             Column(
-                modifier =
-                    Modifier.padding(start = 20.dp)
+                modifier = Modifier.padding(start = 20.dp)
             ) {
                 Text(
-                    text = "Pozole",
-                    style = MaterialTheme.typography.displayLarge
-
+                    text = stringResource(id = platillo.nameResourceId),
+                    style = MaterialTheme.typography.headlineLarge,
+                    fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "MX $100.0 ",
-                    style = MaterialTheme.typography.labelSmall
-
+                    text = stringResource(id = platillo.priceResourceId),
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.padding(top = 4.dp, bottom = 4.dp)
                 )
                 Text(
-                    text = "Ahorra hasta el 30%",
+                    text = stringResource(id = platillo.offerResourceId),
                     color = md_theme_dark_onSecondary,
-                    style = MaterialTheme.typography.displayMedium
-
-                    
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Medium
                 )
             }
-
-
         }
-
     }
-
-
 }
 
 @Preview(showBackground = true)
 @Composable
 fun MenuPlatilloPreview() {
     ListaComidaTheme(darkTheme = false) {
-        MenuCardList( platilloList = DataSource().LoadPlatillos()  )
+        MenuCardList(platilloList = DataSource().LoadPlatillos())
     }
 }

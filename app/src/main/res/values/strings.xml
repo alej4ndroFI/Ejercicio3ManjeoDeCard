@@ -1,9 +1,17 @@
 <resources>
     <string name="app_name">Commudel</string>
-    <string name="desayuno">Desayunos en familia</string>
-    <string name="hamburger">Hamburguesa extra grande</string>
-    <string name="pizza">Pizzas a la orden</string>
-    <string name="postre">Disfruta de los postres </string>
-    <string name="pozole">Cualquier día es noche mexicana con Pozole </string>
-    <string name="tacos">Tacos de guisado </string>
+
+    <string name="desayuno_nombre">Pozole</string>
+    <string name="desayuno_precio">MX $100.0</string>
+
+    <string name="hamburger_nombre">Hamburguesa</string>
+    <string name="hamburger_precio">MX $120.0</string>
+
+    <string name="pizza_nombre">Pizza</string>
+    <string name="pizza_precio">MX $150.0</string>
+
+    <string name="postre_nombre">Tiramisú</string>
+    <string name="postre_precio">MX $80.0</string>
+
+    <string name="oferta_30">Ahorra hasta el 30%</string>
 </resources>
